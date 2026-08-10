@@ -1,0 +1,48 @@
+# Build template for the remoteproc-runtime hostapp extension on the
+# iot-gate-imx8plus (balena-compulab-imx8mp). Same layers as that repo's
+# layers/meta-balena-imx8mplus/conf/templates/default, plus the two extension
+# layers. Keep the layer list in sync with it.
+#
+# Use with barys:
+#   -t layers/meta-remoteproc-hostapp-extension/meta-remoteproc-runtime-ext/conf/templates/iot-gate-imx8plus
+#
+# The extension layer pins a newer go-binary-native than meta-balena ships, so
+# these layers must never be added to the hostapp OS build's bblayers.
+#
+# Location constraints (both found by reading, the first confirmed by a run):
+# - poky's oe-setup-builddir requires TEMPLATECONF to be
+#   <layer>/conf/templates/<name> with <layer>/conf/layer.conf present.
+# - it must not be under the device repo's layers/meta-balena*: barys searches
+#   there for bblayers.conf.sample when no -t is given, and a second sample
+#   would make the default OS build ambiguous.
+
+# LAYER_CONF_VERSION is increased each time build/conf/bblayers.conf
+# changes incompatibly
+POKY_BBLAYERS_CONF_VERSION = "2"
+
+BBPATH = "${TOPDIR}"
+BBFILES ?= ""
+
+BBLAYERS ?= " \
+    ${TOPDIR}/../layers/meta-balena/meta-balena-rust \
+    ${TOPDIR}/../layers/meta-arm/meta-arm \
+    ${TOPDIR}/../layers/meta-arm/meta-arm-toolchain \
+    ${TOPDIR}/../layers/meta-imx/meta-imx-bsp \
+    ${TOPDIR}/../layers/meta-balena/meta-balena-common \
+    ${TOPDIR}/../layers/meta-balena/meta-balena-scarthgap \
+    ${TOPDIR}/../layers/meta-balena-imx8mplus \
+    ${TOPDIR}/../layers/poky/meta \
+    ${TOPDIR}/../layers/poky/meta-poky \
+    ${TOPDIR}/../layers/meta-openembedded/meta-oe \
+    ${TOPDIR}/../layers/meta-openembedded/meta-python \
+    ${TOPDIR}/../layers/meta-openembedded/meta-perl \
+    ${TOPDIR}/../layers/meta-freescale \
+    ${TOPDIR}/../layers/meta-bsp-imx8mp \
+    ${TOPDIR}/../layers/meta-compulab-bsp/meta-bsp \
+    ${TOPDIR}/../layers/meta-compulab-bsp/meta-utils \
+    ${TOPDIR}/../layers/meta-openembedded/meta-networking \
+    ${TOPDIR}/../layers/meta-openembedded/meta-filesystems \
+    ${TOPDIR}/../layers/meta-cyclonedx  \
+    ${TOPDIR}/../layers/meta-remoteproc-hostapp-extension/meta-remoteproc-runtime \
+    ${TOPDIR}/../layers/meta-remoteproc-hostapp-extension/meta-remoteproc-runtime-ext \
+    "
