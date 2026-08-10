@@ -1,0 +1,3 @@
+[submodule "meta-remoteproc-runtime"]
+	path = meta-remoteproc-runtime
+	url = https://github.com/arm/meta-remoteproc-runtime.git
