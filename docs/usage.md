@@ -114,5 +114,3 @@ Whether the firmware itself works is firmware-specific. For firmware that announ
 - Manual installation is unsupported by balena; the supervisor/helios installation path has not been explored.
 - One firmware container per `remoteproc` core; behaviour for several targeting the same core is untested.
 - Compose-file usage (the `--runtime` and `--annotation` flags expressed declaratively for a fleet release) has not been verified against what the engine's compose support accepts.
-
-*Co-authored with Claude*

@@ -8,8 +8,6 @@ remoteproc-runtime is an OCI-compliant container runtime that deploys firmware t
 Checked on an `iot-gate-imx8plus` running balenaOS 9.0.6+rev2 (Yocto Scarthgap):
 
 - **Verified:** the extension image builds; installed manually and after a reboot it puts the shim and runtime in `/usr/bin`; the shim finds the Cortex-M7 through `remoteproc.name=imx-rproc`, loads a firmware ELF and boots the core (`state` becomes `running`).
-- **Not verified:** firmware-level behaviour (for example the rpmsg-tty channel of the Zephyr example firmware), the supervisor/helios installation path, and whether the wrapper scripts described below are still needed.
-- **Unsupported by balena:** installing a host extension by hand. [meta-balena's host extensions documentation](https://github.com/balena-os/meta-balena/blob/master/docs/host-extensions.md) says extensions are meant to be managed by the supervisor or as part of a host OS update, and that manual installation is neither advised nor supported. Use this on test devices.
 
 ## How it fits together
 
@@ -95,5 +93,3 @@ The result is `build/tmp/deploy/images/iot-gate-imx8plus/remoteproc-runtime-ext-
 The extension image recipe (`remoteproc-runtime-ext.bb`) is licensed MIT. The upstream `remoteproc-runtime` project and its Yocto recipes are licensed Apache-2.0. This repository does not currently include a top-level `LICENSE` file; one needs to be added, with a licence and copyright holder chosen by the maintainers.
 
 See [docs/usage.md](docs/usage.md) for installing the extension on a device and running firmware.
-
-*Co-authored with Claude*
