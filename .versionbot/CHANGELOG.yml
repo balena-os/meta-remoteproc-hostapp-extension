@@ -1,0 +1,14 @@
+- commits:
+    - subject: Initial commit
+      hash: 26773d2b45a5fa3e0b5aee0d0a631ec9ecead264
+      body: ""
+      footer:
+        Change-type: major
+        change-type: major
+        Signed-off-by: Ryan Cooke <ryan@balena.io>
+        signed-off-by: Ryan Cooke <ryan@balena.io>
+      author: rcooke-warwick
+      nested: []
+  version: 1.0.0
+  title: ""
+  date: 2026-12-08T11:26:12.465Z
